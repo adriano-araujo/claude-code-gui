@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+.vite/
+*.tsbuildinfo
+.env
+.env.local
+.claude/settings.local.json
+nul
+plano.md
+gitclaude-guiwrite-files.js
+*.tmp

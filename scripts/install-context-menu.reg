@@ -1,0 +1,33 @@
+Windows Registry Editor Version 5.00
+
+; =============================================================================
+; Claude GUI - Windows Explorer Context Menu Integration (Install)
+; =============================================================================
+;
+; Adds "Open with Claude GUI" to the Windows Explorer right-click context menu:
+;   1. Right-click on a folder (Directory\shell)
+;   2. Right-click on folder background (Directory\Background\shell)
+;
+; Uses HKEY_CURRENT_USER - no administrator privileges required.
+; Opens default browser at http://localhost:4300/?cwd=<folder-path>
+;
+; Install:   Double-click this file, or run: regedit /s install-context-menu.reg
+; Uninstall: Use uninstall-context-menu.reg
+;
+; =============================================================================
+
+; --- Right-click on a folder ---
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeGUI]
+@="Open with Claude GUI"
+"Icon"="shell32.dll,44"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeGUI\command]
+@="cmd /c start \"\" \"http://localhost:4300/?cwd=%V\""
+
+; --- Right-click on folder background (inside a folder) ---
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeGUI]
+@="Open with Claude GUI"
+"Icon"="shell32.dll,44"
+
+[HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeGUI\command]
+@="cmd /c start \"\" \"http://localhost:4300/?cwd=%V\""

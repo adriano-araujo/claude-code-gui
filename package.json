@@ -1,0 +1,23 @@
+{
+  "name": "claude-gui",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @claude-gui/backend dev & pnpm --filter @claude-gui/frontend dev",
+    "dev:backend": "pnpm --filter @claude-gui/backend dev",
+    "dev:frontend": "pnpm --filter @claude-gui/frontend dev",
+    "build": "pnpm -r build",
+    "build:shared": "pnpm --filter @claude-gui/shared build",
+    "build:backend": "pnpm --filter @claude-gui/backend build",
+    "build:frontend": "pnpm --filter @claude-gui/frontend build",
+    "context-menu:install": "regedit /s scripts\\install-context-menu.reg",
+    "context-menu:uninstall": "regedit /s scripts\\uninstall-context-menu.reg"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@parcel/watcher",
+      "lmdb",
+      "msgpackr-extract"
+    ]
+  }
+}

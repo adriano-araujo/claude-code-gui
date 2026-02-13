@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 95%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 25 95% 53%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+
+    &:hover {
+      @apply bg-muted-foreground/30;
+    }
+  }
+}
+
+@layer components {
+  .markdown-content {
+    @apply text-sm leading-relaxed;
+
+    h1, h2, h3, h4 {
+      @apply font-semibold mt-4 mb-2;
+    }
+
+    h1 { @apply text-xl; }
+    h2 { @apply text-lg; }
+    h3 { @apply text-base; }
+
+    p { @apply mb-2; }
+
+    code {
+      @apply bg-secondary px-1.5 py-0.5 rounded text-xs font-mono;
+    }
+
+    pre {
+      @apply bg-secondary rounded-md p-3 my-2 overflow-x-auto;
+
+      code {
+        @apply bg-transparent p-0;
+      }
+    }
+
+    ul, ol {
+      @apply pl-5 mb-2;
+    }
+
+    ul { @apply list-disc; }
+    ol { @apply list-decimal; }
+
+    li { @apply mb-1; }
+
+    blockquote {
+      @apply border-l-2 border-primary pl-3 italic text-muted-foreground my-2;
+    }
+
+    a {
+      @apply text-primary hover:underline;
+    }
+
+    table {
+      @apply w-full border-collapse my-2;
+
+      th, td {
+        @apply border border-border px-2 py-1 text-left text-xs;
+      }
+
+      th {
+        @apply bg-secondary font-semibold;
+      }
+    }
+  }
+}
+
+@layer components {
+  .code-block-wrapper {
+    @apply relative my-2;
+
+    .code-lang-label {
+      @apply absolute top-0 right-10 text-[10px] text-muted-foreground/60 px-2 py-1 font-mono;
+    }
+
+    .code-copy-btn {
+      @apply absolute top-1 right-1 px-2 py-1 rounded text-[10px] bg-secondary/80 text-muted-foreground
+             hover:text-foreground hover:bg-secondary transition-opacity opacity-0 cursor-pointer border border-border/50;
+    }
+
+    &:hover .code-copy-btn {
+      @apply opacity-100;
+    }
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}

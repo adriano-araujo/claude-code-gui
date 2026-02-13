@@ -1,0 +1,15 @@
+Windows Registry Editor Version 5.00
+
+; =============================================================================
+; Claude GUI - Windows Explorer Context Menu Integration (Uninstall)
+; =============================================================================
+; Removes the "Open with Claude GUI" context menu entries from Windows Explorer.
+;
+; To uninstall: Double-click this file, or run: regedit /s uninstall-context-menu.reg
+; =============================================================================
+
+; --- Remove right-click on a folder entry ---
+[-HKEY_CURRENT_USER\Software\Classes\Directory\shell\ClaudeGUI]
+
+; --- Remove right-click on folder background entry ---
+[-HKEY_CURRENT_USER\Software\Classes\Directory\Background\shell\ClaudeGUI]

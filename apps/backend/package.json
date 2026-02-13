@@ -1,0 +1,25 @@
+{
+  "name": "@claude-gui/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsup",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-code": "^1.0.0",
+    "@fastify/cors": "^11.0.0",
+    "fastify": "^5.2.0",
+    "nanoid": "^5.1.0",
+    "zod": "^3.24.0",
+    "@claude-gui/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "tsup": "^8.4.0",
+    "typescript": "~5.7.0",
+    "@types/node": "^22.0.0"
+  }
+}
